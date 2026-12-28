@@ -11,11 +11,11 @@ class Nasabah extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'nama', 'nik', 'alamat', 'no_hp', 'tanggal_lahir', 'tanggal_daftar',
+        'nama',
+        'nik',
+        'alamat',
+        'no_hp',
+        'tanggal_lahir',
+        'tanggal_daftar',
     ];
-
-    public function rekening()
-    {
-        return $this->hasMany(Rekening::class);
-    }
 }

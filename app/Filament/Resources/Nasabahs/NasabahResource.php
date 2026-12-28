@@ -5,7 +5,9 @@ namespace App\Filament\Resources\Nasabahs;
 use App\Filament\Resources\Nasabahs\Pages\CreateNasabah;
 use App\Filament\Resources\Nasabahs\Pages\EditNasabah;
 use App\Filament\Resources\Nasabahs\Pages\ListNasabahs;
+use App\Filament\Resources\Nasabahs\Pages\ViewNasabah;
 use App\Filament\Resources\Nasabahs\Schemas\NasabahForm;
+use App\Filament\Resources\Nasabahs\Schemas\NasabahInfolist;
 use App\Filament\Resources\Nasabahs\Tables\NasabahsTable;
 use App\Models\Nasabah;
 use BackedEnum;
@@ -27,6 +29,11 @@ class NasabahResource extends Resource
         return NasabahForm::configure($schema);
     }
 
+    public static function infolist(Schema $schema): Schema
+    {
+        return NasabahInfolist::configure($schema);
+    }
+
     public static function table(Table $table): Table
     {
         return NasabahsTable::configure($table);
@@ -44,6 +51,7 @@ class NasabahResource extends Resource
         return [
             'index' => ListNasabahs::route('/'),
             'create' => CreateNasabah::route('/create'),
+            'view' => ViewNasabah::route('/{record}'),
             'edit' => EditNasabah::route('/{record}/edit'),
         ];
     }

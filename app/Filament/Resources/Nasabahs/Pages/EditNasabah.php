@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Nasabahs\Pages;
 
 use App\Filament\Resources\Nasabahs\NasabahResource;
 use Filament\Actions\DeleteAction;
+use Filament\Actions\ViewAction;
 use Filament\Resources\Pages\EditRecord;
 
 class EditNasabah extends EditRecord
@@ -13,6 +14,7 @@ class EditNasabah extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            ViewAction::make(),
             DeleteAction::make(),
         ];
     }

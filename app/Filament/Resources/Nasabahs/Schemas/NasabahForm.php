@@ -14,18 +14,36 @@ class NasabahForm
         return $schema
             ->components([
                 TextInput::make('nama')
-                    ->required(),
-                TextInput::make('nik')
-                    ->required(),
-                Textarea::make('alamat')
+                    ->label('Nama Lengkap')
                     ->required()
+                    ->maxLength(100),
+
+                TextInput::make('nik')
+                    ->label('NIK')
+                    ->required()
+                    ->length(16)
+                    ->unique(ignoreRecord: true),
+
+                Textarea::make('alamat')
+                    ->label('Alamat')
+                    ->required()
+                    ->rows(3)
                     ->columnSpanFull(),
+
                 TextInput::make('no_hp')
-                    ->required(),
+                    ->label('Nomor HP')
+                    ->required()
+                    ->maxLength(20),
+
                 DatePicker::make('tanggal_lahir')
-                    ->required(),
+                    ->label('Tanggal Lahir')
+                    ->required()
+                    ->native(false),
+
                 DatePicker::make('tanggal_daftar')
-                    ->required(),
+                    ->label('Tanggal Daftar')
+                    ->required()
+                    ->native(false),
             ]);
     }
 }
